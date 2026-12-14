@@ -32,7 +32,8 @@ a { color: #0969da; }
 <p>To confirm that only a Jira administrator can save the profile or view the activity log, the app asks Jira whether the current user is a Jira administrator. Only Jira administrators can see the activity log.</p>
 
 <h2>Where the data is stored</h2>
-<p>All of this data is stored in Atlassian Forge app storage on the customer's own Atlassian site. The app does not send data to any outside server run by the publisher or anyone else. The app's permissions are limited to its own Forge storage and reading the current user's Jira permissions.</p>
+<p>All of this data is stored in Atlassian Forge app storage on the customer's own Atlassian site. The app makes no calls to servers outside Atlassian, and the publisher runs no server that receives this data. The app requests two Atlassian permissions, storage:app and read:jira-work. It uses read:jira-work only to ask Jira whether the current user is a Jira administrator, before saving the profile or showing the activity log.</p>
+<p>SOP Engine can also be offered as tools through Atlassian MCP. If a site administrator turns on external MCP access in Atlassian, the company rules and the results of output checks are returned to the MCP client that the administrator connects. That client is outside the app, and what it does with the data is up to whoever runs it.</p>
 
 <h2>No selling, sharing, tracking or analytics</h2>
 <p>The publisher does not sell or share this data. SOP Engine has no tracking, analytics, advertising, or cookies.</p>
