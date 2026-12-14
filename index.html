@@ -24,6 +24,9 @@ a { color: #0969da; }
 <h2>What SOP Engine is</h2>
 <p>SOP Engine is an app for Atlassian that lets a company's Jira administrators set their standard operating rules and check AI agent output against those rules.</p>
 
+<h2>Our data principle</h2>
+<p>We do not ask for anyone's data. Our systems will not store other people's data unless the user themselves provides it. If a user provides data, it is only for feedback or debugging purposes to improve the product, never for personal information about the user's life.</p>
+
 <h2>What data the app handles</h2>
 <p>SOP Engine stores two kinds of information:</p>
 <p>1. The company profile set by a Jira administrator. This includes the company name, the administrator's answers to the setup questions, the company rules, approved licenses, and approvals for destructive actions. The profile also records the time it was saved and the time each destructive action was approved, but not who saved it or who approved it.</p>
@@ -34,6 +37,36 @@ a { color: #0969da; }
 <h2>Where the data is stored</h2>
 <p>All of this data is stored in Atlassian Forge app storage on the customer's own Atlassian site. The app makes no calls to servers outside Atlassian, and the publisher runs no server that receives this data. The app requests two Atlassian permissions, storage:app and read:jira-work. It uses read:jira-work only to ask Jira whether the current user is a Jira administrator, before saving the profile or showing the activity log.</p>
 <p>SOP Engine can also be offered as tools through Atlassian MCP. If a site administrator turns on external MCP access in Atlassian, the company rules and the results of output checks are returned to the MCP client that the administrator connects. That client is outside the app, and what it does with the data is up to whoever runs it.</p>
+
+<h2>Turning off the Rovo agent and the MCP tools</h2>
+<p>Two parts of SOP Engine can pass data to a tool outside the app: the Rovo agent (SOP Engine Guard) and the MCP tools (SOP Engine MCP). Both can hand over the company name, the company rules, the approved licenses, the approved destructive-action categories, the rule count and the profile source, and both return the results of an output check (pass or blocked, with the violations found). A check result can include a short snippet of the checked text, such as the matching line or command. Your Atlassian administrator controls both. Uninstalling SOP Engine always turns off both, as described in "Removing the app and its data" below.</p>
+<p>The Rovo agent. SOP Engine Guard runs inside Atlassian Rovo on your site. When someone on your site uses it, it loads the company rules and checks AI output against them, and Atlassian's Rovo handles that conversation under Atlassian's terms. SOP Engine does not send it anywhere else. To opt out, an organization administrator does this:</p>
+<ol>
+<li>Opens Atlassian Administration.</li>
+<li>Selects AI and Rovo, then Access.</li>
+<li>Selects Add app.</li>
+<li>Chooses Jira.</li>
+<li>Selects Block access.</li>
+</ol>
+<p>This turns off Rovo features in Jira, including agents and chat, not only this one. Atlassian lists this setting for Enterprise plans, so on other plans use the uninstall option.</p>
+<p>The MCP tools. SOP Engine can offer its two tools, Get company profile and Check output against profile, to outside AI tools through Atlassian MCP. This is off unless a site or organization administrator turns it on. Once it is on, the tool that connects can read the company name, the rules, the approved licenses, the approved destructive-action categories, the rule count and the profile source, and the results of output checks, and what it does with them is up to whoever runs it. To opt out or turn it off, an organization administrator does this:</p>
+<ol>
+<li>Opens Atlassian Administration.</li>
+<li>Expands Apps.</li>
+<li>Expands Sites and selects your site.</li>
+<li>Selects Connected apps.</li>
+<li>Finds SOP Engine and selects View app details.</li>
+<li>Opens the Tools selection tab.</li>
+<li>Clears the checkbox for each SOP Engine tool.</li>
+</ol>
+<p>Once cleared, the tools are no longer available to users, and the administrator can return to the same screen to turn them back on.</p>
+
+<p>Atlassian's instructions for these settings:</p>
+<ul>
+<li><a href="https://support.atlassian.com/organization-administration/docs/manage-rovo-access-for-enterprise/">https://support.atlassian.com/organization-administration/docs/manage-rovo-access-for-enterprise/</a></li>
+<li><a href="https://support.atlassian.com/organization-administration/docs/configure-tools-for-an-external-mcp-server/">https://support.atlassian.com/organization-administration/docs/configure-tools-for-an-external-mcp-server/</a></li>
+<li><a href="https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/">https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/</a></li>
+</ul>
 
 <h2>No selling, sharing, tracking or analytics</h2>
 <p>The publisher does not sell or share this data. SOP Engine has no tracking, analytics, advertising, or cookies.</p>
