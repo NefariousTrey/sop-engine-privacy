@@ -19,27 +19,28 @@ a { color: #0969da; }
 <body>
 <main>
 <h1>SOP Engine Privacy Policy</h1>
-<p class="meta">Publisher: Nefarious Corporation<br>Effective date: December 14, 2026</p>
+<p class="meta">Publisher: Nefarious Corporation<br>Effective date: December 17, 2026</p>
 
 <h2>What SOP Engine is</h2>
 <p>SOP Engine is an app for Atlassian that lets a company's Jira administrators set their standard operating rules and check AI agent output against those rules.</p>
 
 <h2>Our data principle</h2>
 <p>We do not ask for anyone's data. Our systems will not store other people's data unless the user themselves provides it. If a user provides data, it is only for feedback or debugging purposes to improve the product, never for personal information about the user's life.</p>
+<p>SOP Engine itself does not save or keep any of your data on our own servers. We run no servers that collect or hold customer data. Because SOP Engine runs inside Atlassian Forge, Jira, and Rovo, the app stores your company's SOP rules profile and recent activity log inside Atlassian Forge app storage on your own Atlassian site so the app can run. Any platform-level storage or handling happens on Atlassian's platform under Atlassian's terms, so please check Atlassian's terms for how Atlassian handles data on your site.</p>
 
 <h2>What data the app handles</h2>
-<p>SOP Engine stores two kinds of information:</p>
+<p>SOP Engine stores two kinds of information inside Atlassian Forge app storage on your site:</p>
 <p>1. The company profile set by a Jira administrator. This includes the company name, the administrator's answers to the setup questions, the company rules, approved licenses, and approvals for destructive actions. The profile also records the time it was saved and the time each destructive action was approved, but not who saved it or who approved it.</p>
 <p>2. An activity log of the most recent 100 events, such as profile saves and output checks. Each entry records the type of event, the time, the result (for example pass or blocked), the number of rule violations, and, for a save, the number of rules and how many are enabled. The log does not record who was involved, and it does not keep the content that was checked.</p>
 <p>The app does not store Atlassian account IDs, names, email addresses, or passwords. If an administrator types personal information into the company profile, that text is stored as part of the profile. When checking an agent's output, the app may read a name written inside that output, but it never stores it.</p>
 <p>To confirm that only a Jira administrator can save the profile or view the activity log, the app asks Jira whether the current user is a Jira administrator, and does not save who asked. Only Jira administrators can see the activity log.</p>
 
 <h2>Where the data is stored</h2>
-<p>All of this data is stored in Atlassian Forge app storage on the customer's own Atlassian site. The app makes no calls to servers outside Atlassian, and the publisher runs no server that receives this data. The app requests two Atlassian permissions, storage:app and read:jira-work. It uses read:jira-work only to ask Jira whether the current user is a Jira administrator, before saving the profile or showing the activity log.</p>
+<p>All of this data is stored in Atlassian Forge app storage on the customer's own Atlassian site, under Atlassian's terms. The app makes no calls to servers outside Atlassian, and the publisher runs no server that receives or saves this data. The app requests two Atlassian permissions, storage:app and read:jira-work. It uses read:jira-work only to ask Jira whether the current user is a Jira administrator, before saving the profile or showing the activity log.</p>
 <p>SOP Engine can also be offered as tools through Atlassian MCP. If a site administrator turns on external MCP access in Atlassian, the company rules and the results of output checks are returned to the MCP client that the administrator connects. That client is outside the app, and what it does with the data is up to whoever runs it.</p>
 
 <h2>Turning off the Rovo agent and the MCP tools</h2>
-<p>Two parts of SOP Engine can pass data to a tool outside the app: the Rovo agent (SOP Engine Guard) and the MCP tools (SOP Engine MCP). Both can hand over the company name, the company rules, the approved licenses, the approved destructive-action categories, the rule count and the profile source, and both return the results of an output check (pass or blocked, with the violations found). A check result can include a short snippet of the checked text, such as the matching line or command. Your Atlassian administrator controls both. Uninstalling SOP Engine always turns off both, as described in "Removing the app and its data" below.</p>
+<p>Two parts of SOP Engine can pass data to a tool outside the app: the Rovo agent (SOP Engine Guard) and the MCP tools (SOP Engine MCP). Both can hand over the company name, the company rules, the approved licenses, the approved destructive-action categories, the rule count and the profile source, and both return the results of an output check (pass or blocked, with the violations found). A check result can include the matching line or command from the checked text. Your Atlassian administrator controls both. Uninstalling SOP Engine always turns off both, as described in "Removing the app and its data" below.</p>
 <p>The Rovo agent. SOP Engine Guard runs inside Atlassian Rovo on your site. When someone on your site uses it, it loads the company rules and checks AI output against them, and Atlassian's Rovo handles that conversation under Atlassian's terms. SOP Engine does not send it anywhere else. To opt out, an organization administrator does this:</p>
 <ol>
 <li>Opens Atlassian Administration.</li>
